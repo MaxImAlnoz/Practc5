@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Practca5.ItemsForUser"
+			 Foreground="Gray">
+	<Grid>
+	<DataGrid x:Name="ItemsGrid" IsReadOnly="True" BorderBrush="#CCCCCC"
+                     BorderThickness="1"
+                     RowHeight="40"
+                     FontFamily="Consolas"
+                     FontSize="14"
+                     Background="White"
+			   
+                     >
+		<dg:DataGrid.Styles>
+			<!-- ваши стили -->
+			<Style Selector="dg|DataGridColumnHeader">
+				<Setter Property="Background" Value="#4A4230" />
+				<Setter Property="Foreground" Value="#F9F7E0" />
+				<Setter Property="FontWeight" Value="Normal" />
+				<Setter Property="FontSize" Value="14" />
+				<Setter Property="Padding" Value="8,4" />
+				<Setter Property="BorderBrush" Value="#6B5E45" />
+				<Setter Property="BorderThickness" Value="0,0,1,1" />
+				<Setter Property="HorizontalContentAlignment" Value="Left" />
+			</Style>
+
+			<Style Selector="dg|DataGridCell">
+				<Setter Property="Background" Value="White" />
+				<Setter Property="Foreground" Value="#3E382A" />
+				<Setter Property="Padding" Value="8,4" />
+				<Setter Property="BorderBrush" Value="#EDE6D0" />
+				<Setter Property="BorderThickness" Value="0,0,1,1" />
+				<Setter Property="VerticalContentAlignment" Value="Center" />
+			</Style>
+
+			<Style Selector="dg|DataGridRow:pointerover">
+				<Setter Property="Background" Value="#FFFDF7" />
+			</Style>
+
+			<Style Selector="dg|DataGridRow:selected">
+				<Setter Property="Background" Value="#F5EED8" />
+				<Setter Property="Foreground" Value="#3E382A" />
+				<Setter Property="BorderBrush" Value="#D4C8A8" />
+			</Style>
+
+			<Style Selector="dg|DataGridRow:nth-child(even)">
+				<Setter Property="Background" Value="#FFFEF9" />
+			</Style>
+		</dg:DataGrid.Styles>
+
+
+		<DataGrid.Columns>
+			<DataGridTextColumn Header="Id" Binding="{Binding IdItem}" Width="100"/>
+			<DataGridTemplateColumn Header="Изображение" Width="80">
+				<DataGridTemplateColumn.CellTemplate>
+					<DataTemplate>
+						<Image Source="{Binding ImageUrl}"
+							   Width="60"
+							   Height="60"
+							   Stretch="UniformToFill"
+							   Margin="2"/>
+					</DataTemplate>
+				</DataGridTemplateColumn.CellTemplate>
+			</DataGridTemplateColumn>
+			<DataGridTextColumn Header="Название" Binding="{Binding NameItem}" Width="150"/>
+			<DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+			<DataGridTemplateColumn Width="120">
+				<DataGridTemplateColumn.CellTemplate>
+					<DataTemplate>
+						<Button Content="🛒"  BorderBrush="#6B5E45"
+                        Click="Button_Click"/>
+					</DataTemplate>
+				</DataGridTemplateColumn.CellTemplate>
+			</DataGridTemplateColumn>
+			<DataGridTextColumn Header="На складе" Binding="{Binding StockQuantity}" Width="80"/>
+		</DataGrid.Columns>
+	</DataGrid>
+	</Grid>
+</UserControl>

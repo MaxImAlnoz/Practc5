@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="800"
+        d:DesignHeight="450"
+        x:Class="Practca5.ManagerWindow"
+        Title="Manager Panel"
+        Background="#FFF9F9">
+
+	<Grid RowDefinitions="Auto,*">
+		
+		<Border Background="#FCE0E3"
+                CornerRadius="12"
+                Padding="8"
+                Margin="25"
+                Grid.Row="0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top">
+			<StackPanel Orientation="Horizontal">
+				<Button Content="Your Profile"
+                        Foreground="#5A4A4E"
+                        HorizontalContentAlignment="Center"
+                        Width="150"
+                        Height="34"
+                        Margin="6"
+                        Background="White"
+                        BorderBrush="#E8D0D4"
+                        CornerRadius="8"
+                        Click="Button_Click"/>
+
+				<Button Content="Users"
+                        Foreground="#5A4A4E"
+                        HorizontalContentAlignment="Center"
+                        Width="150"
+                        Height="34"
+                        Margin="6"
+                        Background="White"
+                        BorderBrush="#E8D0D4"
+                        CornerRadius="8"
+						Click="Button_Click_1"/>
+
+				<Button Content="Items"
+                        Foreground="#5A4A4E"
+                        HorizontalContentAlignment="Center"
+                        Width="150"
+                        Height="34"
+                        Margin="6"
+                        Background="White"
+                        BorderBrush="#E8D0D4"
+                        CornerRadius="8"
+						Click="Button_Click_4"/>
+
+				
+			</StackPanel>
+		</Border>
+
+		<ContentControl x:Name="MainControlMan" Grid.Row="1"/>
+	</Grid>
+</Window>

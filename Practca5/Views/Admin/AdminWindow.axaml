@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="800"
+        d:DesignHeight="450"
+        x:Class="Practca5.AdminWindow"
+        Title="Панель администратора"
+		Background="AliceBlue">
+
+	<Grid RowDefinitions="Auto,*">
+		
+		<Border Background="#E6F2FF"
+			CornerRadius="12"
+			Padding="8"
+			Margin="25"
+			Grid.Row="0"
+			HorizontalAlignment="Center"
+			VerticalAlignment="Top">
+			<StackPanel Orientation="Horizontal">
+				<Button Content="Ваш профиль"
+                        Foreground="#003366"  
+				HorizontalContentAlignment="Center"
+				Width="150"
+				Height="34"
+				Margin="6"
+				Background="White"
+				BorderBrush="#99CCFF"  
+				CornerRadius="8"
+				Click="Button_Click"/>
+
+				<Button Content="Пользователи"
+                        Foreground="#003366"
+                        HorizontalContentAlignment="Center"
+                        Width="150"
+                        Height="34"
+                        Margin="6"
+                        Background="White"
+                        BorderBrush="#99CCFF"
+                        CornerRadius="8"
+						Click="Button_Click_1"
+                        />
+
+				<Button Content="Товары"
+                        Foreground="#003366"
+                        HorizontalContentAlignment="Center"
+                        Width="150"
+                        Height="34"
+                        Margin="6"
+                        Background="White"
+                        BorderBrush="#99CCFF"
+                        CornerRadius="8"
+						Click="Button_Click_2"
+                       />
+
+				
+			</StackPanel>
+		</Border>
+
+		
+		<ContentControl x:Name="MainControlAdm" Grid.Row="1"/>
+	</Grid>
+</Window>

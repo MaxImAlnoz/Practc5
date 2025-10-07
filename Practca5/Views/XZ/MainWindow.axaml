@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Practca5.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Practca5.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        x:Name="MainStart"
+		Title="Practca5"
+		FontFamily="Consolas">
+		
+	<Grid Background="DarkKhaki">
+		
+		<StackPanel HorizontalAlignment="Center" Margin="0 75 10 0">
+			<StackPanel Margin="0 25">
+				<TextBlock Text="Welcome to Max" FontSize="20"/>
+			</StackPanel>
+			<StackPanel HorizontalAlignment="Center">
+				<TextBlock Text="Login:"/>
+				<TextBox  Width="250" Watermark="login" Name="LoginTb"/>
+			</StackPanel>
+		
+			<StackPanel HorizontalAlignment="Center" Margin="0 10">
+				<TextBlock Text="Password:"/>
+				<TextBox Watermark="password" Width="250" Name="PasswordTb"/>
+				
+			</StackPanel>
+			<StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="15">
+				<Button Content="Sign in" Click="Button_Click_1"></Button>
+				<Button Content="log In" Click="Button_Click_2"/>
+			</StackPanel>
+			<StackPanel Margin="0 50 0 0">
+				<TextBlock Text="Или воспользуйтесь авторизацией через:">
+					
+				</TextBlock>
+				<Button Width="200" Click="Button_Click" HorizontalAlignment="Center">
+					<Image Source="avares://Practca5/Assets/gos.jpg"
+						   Stretch="Uniform"/>
+				</Button>
+				<TextBlock Name="ErrorTb" Margin="0 15 0 0" Foreground="Red"/>
+			</StackPanel>
+		</StackPanel>
+			
+	</Grid>
+</Window>

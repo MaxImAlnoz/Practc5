@@ -1,0 +1,104 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Practca5.UsersForAdmin">
+	<Grid Margin="20" Name="UserssGrid" RowDefinitions="auto, *">
+		<TextBlock Text="Пользователи"
+                   FontSize="24"
+                   FontWeight="DemiBold"
+                   Foreground="#B86B7A"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,10"/>
+
+		<DataGrid x:Name="UsersGrid"
+					Grid.Row="1"
+                     AutoGenerateColumns="False"
+                     IsReadOnly="True"
+                     RowHeight="40"
+                     Background="White"
+                     BorderBrush="#E8D0D4"
+                     BorderThickness="1">
+
+			<DataGrid.Styles>
+				<Style Selector="DataGridColumnHeader">
+					<Setter Property="Background" Value="#B86B7A"/>
+					<Setter Property="Foreground" Value="White"/>
+					<Setter Property="FontWeight" Value="Normal"/>
+					<Setter Property="Padding" Value="10,6"/>
+					<Setter Property="BorderBrush" Value="#C98B96"/>
+					<Setter Property="BorderThickness" Value="0,0,1,1"/>
+				</Style>
+
+				<Style Selector="DataGridCell">
+					<Setter Property="Foreground" Value="#5A4A4E"/>
+					<Setter Property="Padding" Value="10,4"/>
+					<Setter Property="BorderBrush" Value="#F5E6E8"/>
+					<Setter Property="BorderThickness" Value="0,0,1,1"/>
+					<Setter Property="VerticalContentAlignment" Value="Center"/>
+				</Style>
+
+				<Style Selector="DataGridRow:nth-child(even)">
+					<Setter Property="Background" Value="#FFF5F6"/>
+				</Style>
+				<Style Selector="DataGridRow:nth-child(odd)">
+					<Setter Property="Background" Value="White"/>
+				</Style>
+
+				<Style Selector="DataGridRow:selected">
+					<Setter Property="Background" Value="#FCE0E3"/>
+					<Setter Property="Foreground" Value="#5A4A4E"/>
+				</Style>
+			</DataGrid.Styles>
+
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="ID" Binding="{Binding UserId}" Width="100"/>
+				<DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="150"/>
+				<DataGridTextColumn Header="Роль" Binding="{Binding Role.NameRole}" Width="150"/>
+
+				<DataGridTemplateColumn Header="Редактировать" Width="120">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<Button Content="✏️"
+                                    Click="Button_Click"
+                                    Background="#F5E6E8"
+                                    BorderBrush="#E8D0D4"
+                                    CornerRadius="4"
+                                    Padding="6,2"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+
+				<DataGridTemplateColumn Header="Покупки" Width="120">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<Button Content="🛒"
+                                    Click="Button_Click_1"
+                                    Background="#F5E6E8"
+                                    BorderBrush="#E8D0D4"
+                                    CornerRadius="4"
+                                    Padding="6,2"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+
+				<DataGridTemplateColumn Header="Удалить" Width="120">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<Button Content="🗑️"
+									
+                                    Background="#FADBD8"
+                                    BorderBrush="#E8D0D4"
+                                    CornerRadius="4"
+                                    Padding="6,2"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+			</DataGrid.Columns>
+		</DataGrid>
+		<Button Content="AddModerator" Grid.Row="0" Click="Button_Click_2" Background="LightBlue"/>
+	</Grid>
+</UserControl>

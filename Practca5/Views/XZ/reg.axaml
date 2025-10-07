@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Practca5.reg"
+        Title="reg"
+		Background="White">
+	<Grid Margin="20">
+		<StackPanel Spacing="15">
+			<TextBlock Text="Создать аккаунт"
+                       FontSize="22"
+                       FontWeight="DemiBold"
+                       Foreground="#B86B7A"
+                       HorizontalAlignment="Center"/>
+			<TextBox x:Name="NameTb" Watermark="Имя" />
+			<TextBox x:Name="PhoneTb" Watermark="Телефон" />
+			<TextBox x:Name="DescTb" Watermark="Описание (максимум 10 симолов)" />
+			<TextBox x:Name="LoginTb" Watermark="Логин" />
+			<TextBox x:Name="PasswordTb" Watermark="Пароль" />
+			 <TextBlock x:Name="ErrorTb" Foreground="Red" TextWrapping="Wrap" />
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+				<Button Content="Зарегистрироваться" Click="RegisterButton_Click"
+                        Background="#B86B7A" Foreground="White" Padding="12,6"/>
+				<Button Content="Отмена" Click="CancelButton_Click"
+                        Background="#F5E6E8" Padding="12,6"/>
+			</StackPanel>
+		</StackPanel>
+	</Grid>
+</Window>

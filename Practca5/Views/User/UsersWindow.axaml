@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Practca5.UsersWindow"
+        Title="UsersWindow">
+	<Grid RowDefinitions="Auto,*" Background="Beige">
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="25" Grid.Row="0" Background="Bisque">
+			<Button Content="Your Profile" Foreground="Gray" HorizontalContentAlignment="Center" Width="150" Height="30" Margin="5" Click="Button_Click"></Button>
+			<Button Content="To items" Foreground="Gray" HorizontalContentAlignment="Center" Width="150" Height="30" Margin="5" Click="Button_Click_1"></Button>
+			<Button Content="Basket" Foreground="Gray" HorizontalContentAlignment="Center" Width="150" Height="30" Margin="5" Click="Button_Click_2"></Button>
+			<Button Content="Заказы" Foreground="Gray" HorizontalContentAlignment="Center" Width="150" Height="30" Margin="5" Click="Button_Click_3"></Button>
+		</StackPanel>
+
+		<ContentControl x:Name="MainControl" Grid.Row="1"></ContentControl>
+	</Grid>
+</Window>

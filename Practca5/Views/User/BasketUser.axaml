@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Practca5.BasketUser"
+             Background="#F9F7E0"
+             Foreground="#5A5A4A">
+
+	<Grid>
+		<DataGrid x:Name="BasketGrid"
+                   IsReadOnly="True"
+                     RowHeight="36"
+                     FontFamily="Consolas"
+                     FontSize="14"
+                     Background="White"
+                     BorderBrush="#D4C8A8"
+                     BorderThickness="1"
+				  >
+
+			<DataGrid.Styles>
+				<!-- Заголовки столбцов -->
+				<Style Selector="dg|DataGridColumnHeader">
+					<Setter Property="Background" Value="#4A4230" />
+					<Setter Property="Foreground" Value="White" />
+					<Setter Property="FontWeight" Value="Normal" />
+					<Setter Property="Padding" Value="10,6" />
+					<Setter Property="BorderBrush" Value="#6B5E45" />
+					<Setter Property="BorderThickness" Value="0,0,1,1" />
+					<Setter Property="HorizontalContentAlignment" Value="Left" />
+				</Style>
+
+				<!-- Ячейки -->
+				<Style Selector="dg|DataGridCell">
+					<Setter Property="Foreground" Value="#3E382A" />
+					<Setter Property="Padding" Value="10,4" />
+					<Setter Property="BorderBrush" Value="#EDE6D0" />
+					<Setter Property="BorderThickness" Value="0,0,1,1" />
+					<Setter Property="VerticalContentAlignment" Value="Center" />
+				</Style>
+
+				<!-- Строки: чётные/нечётные -->
+				<Style Selector="dg|DataGridRow:nth-child(even)">
+					<Setter Property="Background" Value="#FFFEF9" />
+				</Style>
+				<Style Selector="dg|DataGridRow:nth-child(odd)">
+					<Setter Property="Background" Value="White" />
+				</Style>
+
+				
+				<Style Selector="dg|DataGridRow:selected">
+					<Setter Property="Background" Value="#F5EED8" />
+					<Setter Property="Foreground" Value="#3E382A" />
+				</Style>
+			</DataGrid.Styles>
+
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="ID"         Binding="{Binding Item.IdItem}" Width="60"/>
+				
+				
+				<DataGridTextColumn Header="Товар"      Binding="{Binding Item.NameItem}" Width="150"/>
+				<DataGridTextColumn Header="Описание"   Binding="{Binding Item.Description}" Width="170"/>
+				<!--<DataGridTextColumn Header="Кол-во"     Binding="{Binding Count}" Width="80"/> -->
+				<DataGridTemplateColumn Header="Кол-во" Width="80">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<TextBox Text="{Binding Count, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+									 HorizontalAlignment="Center"
+									 VerticalAlignment="Center"
+									 MinWidth="40"
+									 Padding="2"
+									 BorderBrush="#EDE6D0"
+									 Background="White"
+									 Foreground="#3E382A"
+									 LostFocus="CountTextBox_LostFocus"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+				
+				<DataGridTextColumn Header="Цена"       Binding="{Binding Item.Price, StringFormat='{}{0:F2}'}" Width="100"/>
+				<DataGridTextColumn Header="Тотал"       Binding="{Binding Total, StringFormat='{}{0:F2}'}" Width="100"/>
+				
+			</DataGrid.Columns>
+		</DataGrid>
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,20,0">
+			<Button Content="Оформить заказ"
+					Click="Button_Click"
+					Background="#4A4230"
+					Foreground="White"
+					BorderBrush="#6B5E45"
+					Padding="12,6"
+					CornerRadius="6"/>
+		</StackPanel>
+	</Grid>
+</UserControl>

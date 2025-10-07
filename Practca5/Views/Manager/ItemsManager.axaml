@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Practca5.ItemsManager"
+			 Foreground="Black">
+	
+	<Grid RowDefinitions="*,Auto">
+		
+		<DataGrid x:Name="ItemsGrid"
+                  Grid.Row="0"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  RowHeight="36"
+                  SelectionMode="Single"
+                  DoubleTapped="ItemsGrid_DoubleTapped">
+
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="ID" Binding="{Binding IdItem}" Width="Auto"/>
+				<DataGridTextColumn Header="Название" Binding="{Binding NameItem}" Width="Auto"/>
+				<DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="Auto"/>
+				<DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat='{}{0:F2}'}" Width="Auto"/>
+				<DataGridTextColumn Header="На складе" Binding="{Binding StockQuantity}" Width="Auto"/>
+				<DataGridTemplateColumn Header="Изображение" Width="100">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<Image Source="{Binding ImageUrl}"
+								   Width="64"
+								   Height="64"
+								   Stretch="UniformToFill"
+								   Margin="2"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+				<DataGridTemplateColumn Header="Delete" Width="Auto" >
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<Button Content="Удалить"
+									HorizontalAlignment="Center"
+                                    Click="DeleteItemButton_Click"
+                                    Background="#FF6B7A"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Padding="4,2"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+			</DataGrid.Columns>
+		</DataGrid>
+		<Button Content="Добавить товар"
+                Grid.Row="1"
+                HorizontalAlignment="Left"
+                Margin="10"
+                Click="AddNewItemButton_Click"
+				Background="#FF6B7A"/>
+	</Grid>
+	</UserControl>

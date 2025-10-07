@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Practca5.ManagerProfile"
+             Background="#F0F8FF"
+	
+	FontFamily="Consolas">
+
+	<Grid>
+		<TextBlock Text="Ваш профиль"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   FontSize="24"
+                   FontWeight="DemiBold"
+                   Foreground="#003366"  
+		Margin="0,20,0,0"/>
+
+		<Border Background="White"
+                CornerRadius="14"
+                Padding="26"
+                Margin="30,68"
+                BorderBrush="#99CCFF"
+			
+			BorderThickness="1"
+			HorizontalAlignment="Center"
+			VerticalAlignment="Top"
+			Width="340">
+
+			<StackPanel Spacing="18">
+				<StackPanel Orientation="Horizontal" Spacing="10">
+					<TextBlock Text="Имя:" FontWeight="Bold" Foreground="#003366"/>
+					<TextBlock Name="NameUserTb" Foreground="#333333"/>
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal" Spacing="10">
+					<TextBlock Text="Описание:" FontWeight="Bold" Foreground="#003366"/>
+					<TextBlock Name="DescUserTb" Foreground="#333333"/>
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal" Spacing="10">
+					<TextBlock Text="Телефон:" FontWeight="Bold" Foreground="#003366"/>
+					<TextBlock Name="PhoneUserTb" Foreground="#333333"/>
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal" Spacing="10">
+					<TextBlock Text="Логин:" FontWeight="Bold" Foreground="#003366"/>
+					<TextBlock Name="LoginUserTb" Foreground="#333333"/>
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal" Spacing="10">
+					<TextBlock Text="Пароль:" FontWeight="Bold" Foreground="#003366"/>
+					<TextBlock Name="PasswordUserTb" Foreground="#333333"/>
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="14" Margin="0,20,0,0">
+					<Button Content="Показать"
+                            Name="HideBtn"
+                            Click="Button_Click"
+                            Background="#4A90E2"      
+					Foreground="White"
+					BorderBrush="#357ABD"
+					Padding="14,6"
+					CornerRadius="8"/>
+
+					<Button Content="Редактировать"
+                            Click="Button_Click_3"
+                            Background="#E6F2FF" 
+					Foreground="#003366"      
+					BorderBrush="#99CCFF"
+					Padding="14,6"
+					CornerRadius="8"/>
+				</StackPanel>
+			</StackPanel>
+		</Border>
+	</Grid>
+</UserControl>

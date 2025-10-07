@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Practca5.CreateModeratorWindow"
+        Title="CreateModeratorWindow">
+	<Grid Margin="20">
+		<StackPanel Spacing="16">
+			<TextBlock Text="Создать модератора"
+                       FontSize="20"
+                       
+                       Foreground="#B86B7A"
+                       HorizontalAlignment="Center"/>
+
+			<TextBox Name="NameTb" Watermark="Имя" />
+			<TextBox Name="PhoneTb" Watermark="Телефон" />
+			<TextBox Name="LoginTb" Watermark="Логин" />
+			
+			<TextBox Name="Passworda" Watermark="Пароль" />
+
+			<TextBlock Name="ErrorTb" Foreground="Red" />
+
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+				<Button Content="Создать" Click="CreateButton_Click" Background="#B86B7A" Foreground="White" Padding="10,4"/>
+				<Button Content="Отмена" Click="CancelButton_Click" Background="#F5E6E8" Padding="10,4"/>
+			</StackPanel>
+		</StackPanel>
+	</Grid>
+</Window>

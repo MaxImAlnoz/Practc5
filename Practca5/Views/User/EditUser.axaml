@@ -1,0 +1,94 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="800"
+        d:DesignHeight="450"
+        x:Class="Practca5.EditUser"
+        Title="Редактирование профиля"
+        Background="#F9F7E0"
+        FontFamily="Consolas"
+        Foreground="#5A5A4A">
+
+	<Grid>
+		<!-- Заголовок -->
+		<TextBlock Text="Редактировать профиль"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   FontSize="24"
+                   FontWeight="DemiBold"
+                   Foreground="#4A4230"
+                   Margin="0,20,0,0"/>
+
+		<!-- Карточка формы -->
+		<Border Background="White"
+                CornerRadius="12"
+                Padding="24"
+                Margin="30,68"
+                BorderBrush="#D4C8A8"
+                BorderThickness="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Width="360">
+
+			<StackPanel Spacing="16">
+				
+				<StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+					<TextBlock Text="Имя:" FontWeight="Bold" Foreground="#3E382A" Width="100"/>
+					<TextBox Name="NameTb" Width="220" Padding="6" BorderBrush="#D4C8A8"/>
+				</StackPanel>
+
+				
+				<StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+					<TextBlock Text="Описание:" FontWeight="Bold" Foreground="#3E382A" Width="100"/>
+					<TextBox Name="DescTb" Width="220" Padding="6" BorderBrush="#D4C8A8"/>
+				</StackPanel>
+
+				
+				<StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+					<TextBlock Text="Телефон:" FontWeight="Bold" Foreground="#3E382A" Width="100"/>
+					<TextBox Name="PhoneTb" Width="220" Padding="6" BorderBrush="#D4C8A8"/>
+				</StackPanel>
+
+				
+				<StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+					<TextBlock Text="Логин:" FontWeight="Bold" Foreground="#3E382A" Width="100"/>
+					<TextBox Name="LoginTb" Width="220" Padding="6" BorderBrush="#D4C8A8"/>
+				</StackPanel>
+
+				
+				<StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+					<TextBlock Text="Пароль:" FontWeight="Bold" Foreground="#3E382A" Width="100"/>
+					<TextBox Name="PasswordTb" Width="220" Padding="6" BorderBrush="#D4C8A8"/>
+				</StackPanel>
+
+				
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,16,0,0">
+					<Button Content="Сохранить"
+                            Click="Button_Click"
+                            Background="#4A4230"
+                            Foreground="White"
+                            BorderBrush="#6B5E45"
+                            Padding="14,6"
+                            CornerRadius="6"
+                            Width="100"/>
+
+					<Button Content="Отмена"
+                            Click="Button_Click_1"
+                            Background="#E0D8C0"
+                            Foreground="#4A4230"
+                            BorderBrush="#D4C8A8"
+                            Padding="14,6"
+                            CornerRadius="6"
+                            Width="100"/>
+				</StackPanel>
+			</StackPanel>
+		</Border>
+		<TextBlock Name="ErrorTb"
+                   FontSize="14"
+                   FontWeight="DemiBold"
+                   Foreground="Red"
+                   Margin="0,20,0,0"/>
+	</Grid>
+</Window>

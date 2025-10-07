@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Practca5.UserProfile"
+             Background="#F9F7E0" 
+             FontFamily="Consolas">
+
+    <Grid>
+        <!-- Заголовок -->
+        <TextBlock Text="Your Profile!"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   FontSize="24"
+                   FontWeight="DemiBold"
+                   Foreground="#4A4230"  
+                   Margin="0,20,0,0"/>
+
+        <!-- Карточка профиля -->
+        <Border Background="White"
+                CornerRadius="12"
+                Padding="24"
+                Margin="30,68"
+                BorderBrush="#D4C8A8"
+                BorderThickness="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Width="320">
+
+            <StackPanel Spacing="16">
+                <!-- Пара: метка + значение -->
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Your name:" FontWeight="Bold" Foreground="#3E382A"/>
+                    <TextBlock Name="NameUserTb" Foreground="#5A5A4A"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Description:" FontWeight="Bold" Foreground="#3E382A"/>
+                    <TextBlock Name="DescUserTb" Foreground="#5A5A4A"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Phone number:" FontWeight="Bold" Foreground="#3E382A"/>
+                    <TextBlock Name="PhoneUserTb" Foreground="#5A5A4A"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Login:" FontWeight="Bold" Foreground="#3E382A"/>
+                    <TextBlock Name="LoginUserTb" Foreground="#5A5A4A"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Password:" FontWeight="Bold" Foreground="#3E382A"/>
+                    <TextBlock Name="PasswordUserTb" Foreground="#5A5A4A"/>
+                </StackPanel>
+
+                <!-- Кнопки -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,16,0,0">
+                    <Button Content="Show"
+                            Name="HideBtn"
+                            Click="Button_Click"
+                            Background="#4A4230"
+                            Foreground="White"
+                            BorderBrush="#6B5E45"
+                            Padding="12,4"
+                            CornerRadius="6"/>
+
+                    <Button Content="Edit"
+                            Click="Button_Click_1"
+                            Background="#E0D8C0"
+                            Foreground="#4A4230"
+                            BorderBrush="#D4C8A8"
+                            Padding="12,4"
+                            CornerRadius="6"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

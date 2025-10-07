@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Practca5.Zakaz"
+             Background="#F9F7E0">
+
+	<Grid>
+		<dg:DataGrid x:Name="OrdersGrid"
+                     AutoGenerateColumns="False"
+                     IsReadOnly="True">
+
+			<dg:DataGrid.Styles>
+				<!-- Заголовки столбцов -->
+				<Style Selector="dg|DataGridColumnHeader">
+					<Setter Property="Background" Value="#4A4230" />
+					<Setter Property="Foreground" Value="White" />
+					<Setter Property="FontWeight" Value="Normal" />
+					<Setter Property="Padding" Value="10,6" />
+					<Setter Property="BorderBrush" Value="#6B5E45" />
+					<Setter Property="BorderThickness" Value="0,0,1,1" />
+					<Setter Property="HorizontalContentAlignment" Value="Left" />
+				</Style>
+
+				<!-- Ячейки -->
+				<Style Selector="dg|DataGridCell">
+					<Setter Property="Foreground" Value="#3E382A" />
+					<Setter Property="Padding" Value="10,4" />
+					<Setter Property="BorderBrush" Value="#EDE6D0" />
+					<Setter Property="BorderThickness" Value="0,0,1,1" />
+					<Setter Property="VerticalContentAlignment" Value="Center" />
+				</Style>
+
+				<!-- Строки: чётные/нечётные -->
+				<Style Selector="dg|DataGridRow:nth-child(even)">
+					<Setter Property="Background" Value="#FFFEF9" />
+				</Style>
+				<Style Selector="dg|DataGridRow:nth-child(odd)">
+					<Setter Property="Background" Value="White" />
+				</Style>
+
+				<Style Selector="dg|DataGridRow:selected">
+					<Setter Property="Background" Value="#F5EED8" />
+					<Setter Property="Foreground" Value="#3E382A" />
+				</Style>
+			</dg:DataGrid.Styles>
+
+			<dg:DataGrid.Columns>
+				<dg:DataGridTextColumn Header="ID заказа" Binding="{Binding OrderId}" Width="100"/>
+				<dg:DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="120"/>
+				<dg:DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+				<dg:DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount, StringFormat='{}{0:F2}'}" Width="100"/>
+			</dg:DataGrid.Columns>
+		</dg:DataGrid>
+	</Grid>
+</UserControl>

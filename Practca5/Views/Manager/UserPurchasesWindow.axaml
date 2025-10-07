@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        mc:Ignorable="d"
+        x:Class="Practca5.UserPurchasesWindow"
+        Title="Покупки пользователя"
+        Width="600"
+        Height="450"
+        Background="#FFF9F9"
+        FontFamily="Consolas"
+		Foreground="Gray"
+		>
+
+    <Grid Margin="20">
+        <TextBlock x:Name="TitleText"
+                   FontSize="20"
+                   FontWeight="DemiBold"
+                   Foreground="#B86B7A"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,10"/>
+
+        <DataGrid x:Name="OrdersGrid"
+                     AutoGenerateColumns="False"
+                     IsReadOnly="True"
+                     RowHeight="36"
+                     Background="White"
+                     BorderBrush="#E8D0D4"
+                     BorderThickness="1"
+                     VerticalAlignment="Stretch"
+                     Margin="0,40,0,0">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID заказа" Binding="{Binding OrderId}" Width="Auto"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" Width="Auto"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="Auto"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount, StringFormat='{}{0:F2}'}" Width="Auto"/>
+				<DataGridTemplateColumn Header="Детали" Width="100">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<Button Content="📦 Товары"
+									Click="ViewOrderItemsButton_Click"
+									Background="#F5E6E8"
+									BorderBrush="#E8D0D4"
+									CornerRadius="4"
+									Padding="6,2"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+		
+    </Grid>
+</Window>
